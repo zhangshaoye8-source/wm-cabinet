@@ -60,7 +60,7 @@ function renderHead(){
     ${b('switchgear','Zap','高低压成套柜','打开高低压成套配电柜工作台','border')}
     ${b('configure','Workflow','按需求配柜','','border')}
     <div class="split">${b('save','Save','保存','保存 '+mod+'S')}${b('revision','ChevronDown','','另存为新版本')}</div>
-    ${b('eplan-import','FolderInput','导入 EPLAN','从 EPLAN 2.9 SP1 (.elk / .zw1) 导入工程','border')}${b('eplan','FileBox','EPLAN 2.9 导出','','border')}${b('export','Download','导出生产包','','primary')}`
+    ${b('eplan-import','FolderInput','导入 EPLAN','从 EPLAN 2.9 SP1 (.elk / .zw1) 导入工程','border')}${b('eplan','FileBox','EPLAN 2.9 导出','','border')}${b('help','CircleHelp','帮助','打开图文操作教程','border')}${b('export','Download','导出生产包','','primary')}`
   $('#toolbar').innerHTML=`<div class="row">${b('new','FilePlus2','新建')}${b('projects','FolderOpen','打开')}${b('settings','Settings2','工程设置')}${sep}
     ${b('undo','Undo2','','撤销 '+mod+'Z','',!undo.length)}${b('redo','Redo2','','重做 '+mod+'Shift+Z','',!redo.length)}${b('copy','Copy','','复制器件 '+mod+'D','',!device())}${b('delete','Trash2','','移除选中对象','',current()===p)}${sep}
     ${act('tool',editorTools.active?'':s.tool,'select','MousePointer2','选择')}${act('tool',s.tool,'wire','Cable','接线')}${b('template','Workflow','回路模板')}${b('issues','ShieldCheck','校验')}${sep}
@@ -681,6 +681,7 @@ async function handle(action){
     }
     case 'eplan':return eplanExportDialog()
     case 'eplan-import':return eplanImportDialog()
+    case 'help':window.open('/help.html','_blank','noopener');return
     case 'export':return exportDialog()
     case 'export-saved':return produce('export',true)
     case 'tables':return produce('tables')
